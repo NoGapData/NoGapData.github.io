@@ -116,7 +116,7 @@ async function enviar(respuestas) {
   if (r.inicio) datos = r.inicio;
   if (yo !== viaje) { if (!tema) inicio(); return; }
   if (r.error) return falla(r.error, () => enviar(respuestas));
-  const er = r.errores.map(e => { const d = el('div', '', { className: 'tarj' }); d.append(el('strong', e.pregunta), el('p', 'Tu respuesta: ' + e.elegida), el('p', 'Correcta: ' + e.correcta), el('p', e.explicacion, { className: 'chico' })); return d; });
+  const er = r.errores.map(e => { const d = el('div', '', { className: 'tarj' }); d.append(el('strong', e.pregunta), el('p', '✗ Tu respuesta: ' + e.elegida, { className: 'resp mal' }), el('p', '✓ Correcta: ' + e.correcta, { className: 'resp bien' }), el('p', e.explicacion, { className: 'chico' })); return d; });
   const sig = siguiente();
   ver(false, ...(r.aprobo ? [el('div', '✓', { className: 'ok' })] : []), el('h1', `${r.aprobo ? 'Aprobaste' : 'Todavía no'}: ${r.aciertos} de ${r.total}`),
     ...(r.aprobo ? [el('p', 'Ya quedó registrado.')] : []), ...(er.length ? [el('p', 'Repasá esto:')] : []), ...er,
