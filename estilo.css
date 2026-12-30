@@ -1,0 +1,15 @@
+:root{--az:#1B2847;--ve:#35754F;--do:#E0B93B;--cr:#F6F3EA}
+*{box-sizing:border-box}body{margin:0;background:var(--cr);color:var(--az);font:600 18px/1.45 Montserrat,"Segoe UI",Roboto,sans-serif}
+body.osc{background:var(--az);color:#fff}main{max-width:460px;min-height:100vh;margin:auto;padding:28px 22px;display:flex;flex-direction:column;gap:18px}
+h1{font-size:32px;line-height:1.15;font-weight:800;margin:0}h2{font-size:24px;line-height:1.25;font-weight:800;margin:0}p{margin:0}
+.rot{color:var(--do);font-weight:800}.chico{font-size:15px;font-weight:500}.err{background:#fff;color:#A32020;border:2px solid #A32020;border-radius:14px;padding:12px 14px}
+button,input{font:inherit;width:100%;min-height:58px;border-radius:14px}
+input{border:3px solid var(--do);padding:0 16px;font-size:24px;font-weight:700;color:var(--az);background:#fff}
+button{border:0;background:var(--do);color:var(--az);font-weight:800;font-size:20px;padding:12px 16px;cursor:pointer}
+button.sec{background:transparent;color:inherit;border:2px solid currentColor}button:disabled{background:#C9C5B8;color:#4A4F5E;cursor:default}
+button:focus-visible,input:focus-visible{outline:4px solid #6FA8FF;outline-offset:2px}
+button.op{background:#fff;border:3px solid #CFCABB;font-size:18px;font-weight:600;text-align:left}button.op[aria-checked=true]{border-color:var(--ve);background:#E6F1EA}
+.barra{height:10px;border-radius:5px;background:#D9D4C5;overflow:hidden}.barra i{display:block;height:100%;background:var(--do)}
+video{width:100%;max-height:68vh;background:#000;border-radius:14px}.tarj{background:#fff;color:var(--az);border-radius:14px;padding:16px;display:grid;gap:8px}
+.ok{width:92px;height:92px;border-radius:50%;background:var(--ve);color:#fff;font-size:54px;display:grid;place-items:center}
+.ops{display:grid;gap:12px}
