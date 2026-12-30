@@ -1,5 +1,5 @@
 /* Página de microcapacitaciones. No guarda nada en el celular y no contiene nómina, video ni respuestas.
-   Link por tema: ?t=A1 */
+   Código común a todos los clientes; lo propio de cada uno está en <cliente>/config.js. Link por tema: /<cliente>/?t=A1 */
 if (window.top !== window.self) throw new Error('No se permite dentro de otra página');   // contra copias en un marco
 const tema = new URLSearchParams(location.search).get('t') || 'A1', m = document.getElementById('m');
 let token = '', url = '';
@@ -34,8 +34,8 @@ function ingreso(error) {
     token = r.token; confirmar(r);
   });
   i.onkeydown = e => { if (e.key === 'Enter') b.click(); };
-  ver(true, el('p', 'Excavaciones Pastori', { className: 'rot' }), el('h1', t[0]), el('p', t[1]), ...(error ? [el('p', MSJ[error] || 'Algo falló. Probá de nuevo.', { className: 'err' })] : []),
-    l, i, b, el('p', 'Tu DNI y tus respuestas los ve solo Excavaciones Pastori, para registrar esta capacitación. Para corregir tus datos, avisale a tu supervisor.', { className: 'chico' }));
+  ver(true, el('p', EMPRESA, { className: 'rot' }), el('h1', t[0]), el('p', t[1]), ...(error ? [el('p', MSJ[error] || 'Algo falló. Probá de nuevo.', { className: 'err' })] : []),
+    l, i, b, el('p', 'Tu DNI y tus respuestas los ve solo ' + EMPRESA + ', para registrar esta capacitación. Para corregir tus datos, avisale a tu supervisor.', { className: 'chico' }));
 }
 function confirmar(r) {
   ver(false, el('h1', '¿Sos vos?'), el('h2', r.nombre), ...(r.aprobado ? [el('p', 'Ya aprobaste este tema. Podés verlo de nuevo.')] : []),
