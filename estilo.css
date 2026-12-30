@@ -13,3 +13,10 @@ button.op{background:#fff;border:3px solid #CFCABB;font-size:18px;font-weight:60
 video{width:100%;max-height:68vh;background:#000;border-radius:14px}.tarj{background:#fff;color:var(--az);border-radius:14px;padding:16px;display:grid;gap:8px}
 .ok{width:92px;height:92px;border-radius:50%;background:var(--ve);color:#fff;font-size:54px;display:grid;place-items:center}
 .ops{display:grid;gap:12px}
+header{margin:-28px -22px 0;padding:24px 22px;background:var(--az);color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+button.txt{background:none;color:inherit;width:auto;min-height:48px;font-size:18px;text-decoration:underline;align-self:center}header button.txt{align-self:flex-start;padding:0 4px}
+.dest{border:3px solid var(--do)}h2.sub{font-size:21px;margin-top:8px}
+button.fila{background:#fff;border:2px solid #CFCABB;display:flex;align-items:center;gap:12px;text-align:left;font-size:18px;font-weight:700}
+.marca{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid #7A7F8C;display:grid;place-items:center;color:#fff;font-size:18px}.marca.aprobado{background:var(--ve);border-color:var(--ve)}.marca.repetir{border-color:#A32020}
+.tit{flex:1;min-width:0;overflow-wrap:anywhere}.est{flex:none;max-width:92px;text-align:right;font-size:15px;color:#4A4F5E}.est.aprobado{color:var(--ve)}.est.repetir{color:#A32020}
+details{border-top:2px solid #CFCABB}summary{padding:16px 0;font-weight:800;cursor:pointer}
