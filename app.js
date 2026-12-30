@@ -58,7 +58,7 @@ function fila(t) {
 function grupo(titulo, ts, vacio) { return [el('h2', titulo, { className: 'sub' }), ...(ts.length ? ts.map(fila) : [el('p', vacio)])]; }
 function inicio(aviso) {
   viaje++; tema = null;
-  const cab = el('header'), iz = el('div'); iz.append(el('p', EMPRESA, { className: 'rot' }), el('h1', 'Hola, ' + datos.nombre), el('p', [datos.actividad, datos.frente].filter(Boolean).join(' · ')));
+  const cab = el('header'), iz = el('div'); iz.append(el('p', EMPRESA, { className: 'rot' }), el('h1', 'Hola, ' + datos.nombre), el('p', datos.frente === 'Pruebas' ? '' : datos.frente));
   cab.append(iz, boton('Salir', salir, 'txt'));
   const sig = siguiente(), dest = el('div', '', { className: 'tarj dest' }), d = delMes(), antes = datos.temas.filter(t => t.mes !== datos.mes);
   if (sig) dest.append(el('p', 'Seguí con este', { className: 'chico' }), el('h2', sig.titulo), el('p', `${sig.min} min · ${sig.preguntas} preguntas${sig.vence ? ' · hasta el ' + sig.vence : ''}`), boton(sig.estado === 'repetir' ? 'Repetir' : 'Empezar', () => abrir(sig)));
@@ -67,7 +67,7 @@ function inicio(aviso) {
   caja.append(...antes.slice().reverse().map(fila)); viejos.append(el('summary', 'Meses anteriores' + (falta ? ` (${falta} sin aprobar)` : '')), caja);
   ver(false, cab, ...(aviso && MSJ[aviso] ? [el('p', MSJ[aviso], { className: 'err' })] : []), ...avance(), dest,
     ...grupo('Para todos', d.filter(t => t.paraTodos), 'Este mes no hay temas para todos.'),
-    ...(datos.actividad ? grupo('De tu actividad: ' + datos.actividad, d.filter(t => !t.paraTodos), 'Este mes no hay temas de tu actividad.') : []), ...(antes.length ? [viejos] : []));
+    ...(datos.actividad ? grupo('De tu actividad', d.filter(t => !t.paraTodos), 'Este mes no hay temas de tu actividad.') : []), ...(antes.length ? [viejos] : []));
 }
 function abrir(t) { if (!history.state) history.pushState({ tema: 1 }, ''); tema = t; bajar(); }
 addEventListener('popstate', () => { if (datos) inicio(); });   // "atrás" del celular vuelve al inicio, no cierra
